@@ -44,8 +44,6 @@ defmodule Aoc.Day04 do
       |> Enum.reject(& is_nil(&1) || &1 == ??)
       |> all_same()
     end)
-
-    # false
   end
 
   defp all_same([]), do: true
