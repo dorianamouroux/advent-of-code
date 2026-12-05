@@ -1,6 +1,5 @@
 defmodule Aoc.Day05 do
   @day "05"
-  use Memoize
 
   def part_1(path) do
     instructions = parse(path)
@@ -58,8 +57,8 @@ defmodule Aoc.Day05 do
     |> List.flatten()
   end
 
-  defmemo execute_instructions(number, []), do: number
-  defmemo execute_instructions(number, [instruction | rest]) do
+  defp execute_instructions(number, []), do: number
+  defp execute_instructions(number, [instruction | rest]) do
       new_number = execute(number, instruction)
       if new_number == number do
         number
@@ -68,7 +67,7 @@ defmodule Aoc.Day05 do
       end
   end
 
-  defmemo execute(number, instruction) do
+  defp execute(number, instruction) do
     res = case instruction do
       :bksp -> floor(number/10)
       {:mul, a} -> number * a
