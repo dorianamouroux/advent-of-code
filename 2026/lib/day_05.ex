@@ -2,35 +2,14 @@ defmodule Aoc.Day05 do
   @day "05"
 
   def part_1(path) do
-    instructions = parse(path)
-
-    1..3
-    |> Enum.map(&compute_for_n_presses(instructions, &1))
-    |> List.flatten()
-    |> MapSet.new()
-    |> Enum.sum()
+    path
+    |> compute_for_n_presses(3)
     |> IO.inspect(label: path)
   end
 
   def part_2(path) do
-    instructions = parse(path)
-
-    Enum.reduce_while(1..100, MapSet.new([0]), fn _i, all_numbers ->
-      new_all_numbers = all_numbers
-      |> Enum.map(fn number ->
-        Enum.map(instructions, fn instruction ->  execute(number, instruction) end)
-      end)
-      |> List.flatten()
-      |> MapSet.new()
-
-      new_set = MapSet.union(new_all_numbers, all_numbers)
-
-      if MapSet.size(new_set) == MapSet.size(all_numbers) do
-        {:halt, Enum.sum(new_set)}
-      else
-        {:cont, new_set}
-      end
-    end)
+    path
+    |> compute_for_n_presses(100)
     |> IO.inspect(label: path)
   end
 
@@ -44,23 +23,21 @@ defmodule Aoc.Day05 do
     part_2("inputs/day#{@day}_input.txt")
   end
 
-  defp compute_for_n_presses(instructions, presses) do
-    instructions
-    |> List.duplicate(presses)
-    |> List.flatten()
-    |> Combination.combine(presses)
-    |> Enum.map(fn combination ->
-      combination
-      |> Combination.permutate()
-      |> Enum.map(& execute_instructions(0, &1))
-    end)
-    |> List.flatten()
-  end
+  defp compute_for_n_presses(path, max_presses) do
+    instructions = parse(path)
 
-  defp execute_instructions(number, []), do: number
-  defp execute_instructions(number, [instruction | rest]) do
-      new_number = execute(number, instruction)
-      execute_instructions(new_number, rest)
+    Enum.reduce_while(1..max_presses, MapSet.new([0]), fn _i, all_numbers ->
+      new_all_numbers = all_numbers
+      |> Enum.map(fn number -> Enum.map(instructions, &execute(number, &1)) end)
+      |> List.flatten()
+      |> MapSet.new()
+
+      new_set = MapSet.union(new_all_numbers, all_numbers)
+      should_stop? = MapSet.size(new_set) == MapSet.size(all_numbers)
+
+      {if(should_stop?, do: :halt, else: :cont), new_set}
+    end)
+    |> Enum.sum()
   end
 
   defp execute(number, instruction) do
