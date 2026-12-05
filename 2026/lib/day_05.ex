@@ -60,11 +60,7 @@ defmodule Aoc.Day05 do
   defp execute_instructions(number, []), do: number
   defp execute_instructions(number, [instruction | rest]) do
       new_number = execute(number, instruction)
-      if new_number == number do
-        number
-      else
-        execute_instructions(new_number, rest)
-      end
+      execute_instructions(new_number, rest)
   end
 
   defp execute(number, instruction) do
