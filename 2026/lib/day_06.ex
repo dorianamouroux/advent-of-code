@@ -12,30 +12,34 @@ defmodule Aoc.Day06 do
     |> IO.inspect(label: path)
   end
 
-  def part_2(path) do
-    connections = parse(path)
-    size = floor(:math.sqrt(map_size(connections)))
-    corners = get_corners(connections)
+  # def part_2(path) do
+  #   connections = parse(path)
+  #   size = floor(:math.sqrt(map_size(connections)))
+  #   corners = get_corners(connections)
+  #   borders = find_borders(connections)
 
-    map = Aoc.Map.new(size, size)
+  #   map = Aoc.Map.new(size, size)
 
-    # place_corner(map, borders)
-  end
+  #   distance_between(connections, borders, Enum.at(borders, 0), Enum.at(borders, 1))
+  #   |> IO.inspect()
 
-  defp get_corners(connections) do
-    connections
-    |> Enum.filter(fn {_id, connections} -> MapSet.size(connections) == 2 end)
-    |> Enum.map(fn {id, _} -> id end)
-  end
+  #   # place_corner(map, borders)
+  # end
+
+  # defp get_corners(connections) do
+  #   connections
+  #   |> Enum.filter(fn {_id, connections} -> MapSet.size(connections) == 2 end)
+  #   |> Enum.map(fn {id, _} -> id end)
+  # end
 
   def main() do
     IO.inspect("part 1")
     part_1("inputs/day#{@day}_example.txt")
     part_1("inputs/day#{@day}_input.txt")
 
-    IO.inspect("part 2")
-    part_2("inputs/day#{@day}_example.txt")
-    part_2("inputs/day#{@day}_input.txt")
+    # IO.inspect("part 2")
+    # part_2("inputs/day#{@day}_example.txt")
+    # part_2("inputs/day#{@day}_input.txt")
   end
 
   defp all_ids(connections) do
